@@ -1,10 +1,11 @@
 import csv
+import os
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-HERE = Path(__file__).parent
+HERE = Path(os.environ.get("REMOTE_WORK_OUTPUT_DIR", Path(__file__).parent))
 rows = list(csv.DictReader(open(HERE / "consolidated_outcomes.csv")))
 N = len(rows)
 out = HERE / "outcome_figures"; out.mkdir(exist_ok=True)

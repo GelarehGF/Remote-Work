@@ -52,6 +52,7 @@ Produces:
 """
 
 import csv
+import os
 import re
 from pathlib import Path
 from collections import Counter
@@ -60,8 +61,8 @@ import pdfplumber
 # ---------------------------------------------------------------------------
 # CONFIGURATION
 # ---------------------------------------------------------------------------
-HERE = Path(__file__).parent
-PDFDIR = Path.home() / "Desktop/MyResearch/RemoteWork"
+HERE = Path(os.environ.get("REMOTE_WORK_OUTPUT_DIR", Path(__file__).parent))
+PDFDIR = Path(os.environ.get("REMOTE_WORK_PDF_DIR", Path.home() / "Desktop/MyResearch/RemoteWork"))
 PAGES_READ = 4            # number of leading pages scanned per paper
 CORPUS_INDEX = HERE / "corpus_index.csv"
 COMMUNITIES = HERE / "rq1_analysis" / "communities.csv"

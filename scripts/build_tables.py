@@ -1,4 +1,4 @@
-import csv, sys
+import csv, sys, os
 from pathlib import Path
 try:
     from docx import Document
@@ -7,7 +7,7 @@ try:
 except ImportError:
     sys.exit("Run: pip install python-docx --break-system-packages")
 
-HERE = Path(__file__).parent
+HERE = Path(os.environ.get("REMOTE_WORK_OUTPUT_DIR", Path(__file__).parent))
 doc = Document()
 doc.styles['Normal'].font.name = 'Arial'
 doc.styles['Normal'].font.size = Pt(10)

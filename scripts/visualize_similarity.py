@@ -1,10 +1,11 @@
 import csv
+import os
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 
-HERE = Path(__file__).parent
+HERE = Path(os.environ.get("REMOTE_WORK_OUTPUT_DIR", Path(__file__).parent))
 E = np.load(HERE / "embeddings_specter.npy")
 E = E / (np.linalg.norm(E, axis=1, keepdims=True) + 1e-9)
 

@@ -1,11 +1,11 @@
-import csv, math
+import csv, math, os
 from pathlib import Path
 from itertools import combinations
 import numpy as np
 import networkx as nx
 import matplotlib.pyplot as plt
 
-HERE = Path(__file__).parent
+HERE = Path(os.environ.get("REMOTE_WORK_OUTPUT_DIR", Path(__file__).parent))
 rows = list(csv.DictReader(open(HERE / "consolidated_outcomes.csv")))
 N = len(rows)
 EMP = [c for c in rows[0] if c.startswith("emp_")]
