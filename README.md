@@ -16,10 +16,6 @@ The older 387-paper repository supplied the most complete analysis code. The
 389-paper index supplies the canonical corpus. The later 390-paper experiment
 was not selected because its index contains a nonexistent `paper.pdf` entry.
 
-The outputs previously published from the 387-paper analysis are preserved in
-`results/legacy_387/`; they are historical results, not outputs of the new
-canonical 389-paper run.
-
 ## Quick start
 
 ```bash
